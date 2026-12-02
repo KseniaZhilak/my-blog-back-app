@@ -27,6 +27,8 @@ val hibernateValidatorVersion = "8.0.3.Final"
 val assertjVersion = "3.27.7"
 val mockitoVersion = "5.20.0"
 val jsonPathVersion = "2.10.0"
+val mapstructVersion = "1.6.3"
+val lombokMapstructBindingVersion = "0.2.0"
 
 dependencies {
     // BOM-ы: версии отдельных модулей берутся из них
@@ -51,6 +53,10 @@ dependencies {
     testCompileOnly("org.projectlombok:lombok:$lombokVersion")
     testAnnotationProcessor("org.projectlombok:lombok:$lombokVersion")
 
+    implementation("org.mapstruct:mapstruct:$mapstructVersion")
+    annotationProcessor("org.mapstruct:mapstruct-processor:$mapstructVersion")
+    annotationProcessor("org.projectlombok:lombok-mapstruct-binding:$lombokMapstructBindingVersion")
+
     testImplementation("org.springframework:spring-test")
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -63,6 +69,7 @@ dependencies {
 tasks.withType<JavaCompile> {
     options.encoding = "UTF-8"
     options.compilerArgs.add("-parameters")
+    options.compilerArgs.add("-Amapstruct.defaultComponentModel=spring")
 }
 
 tasks.test {
