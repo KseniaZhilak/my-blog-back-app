@@ -14,4 +14,6 @@ public interface PostService {
     PostDto createPost(PostCreateDto postDto);
 
     PostDto updatePost(PostUpdateDto postDto, Long id);
+
+    void deletePost(Long id);
 }

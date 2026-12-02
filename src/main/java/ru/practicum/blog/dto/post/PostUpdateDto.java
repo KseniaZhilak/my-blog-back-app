@@ -22,5 +22,5 @@ public class PostUpdateDto {
     private String text;
 
     @NotNull
-    private List<String> tags;
+    private List<@NotBlank @Size(max = 64) String> tags;
 }
