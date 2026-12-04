@@ -16,4 +16,6 @@ public interface PostSearchDao {
     int updateImage(Long id, byte[] imageBytes);
 
     byte[] getImage(Long id);
+
+    Integer updateLikes(Long id);
 }

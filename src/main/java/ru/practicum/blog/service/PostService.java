@@ -23,4 +23,6 @@ public interface PostService {
     void updatePostImage(MultipartFile image, Long id) throws IOException;
 
     byte[] getImage(Long id);
+
+    Integer addLikes(Long id);
 }

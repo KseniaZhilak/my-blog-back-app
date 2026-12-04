@@ -61,4 +61,10 @@ public class PostController {
     public void deletePost(@PathVariable Long id) {
         postService.deletePost(id);
     }
+
+    @PostMapping("/{id}/likes")
+    public Integer addLikes(@PathVariable Long id) {
+        return postService.addLikes(id);
+    }
+
 }

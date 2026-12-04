@@ -1,6 +1,7 @@
 package ru.practicum.blog.repository;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcOperations;
@@ -104,6 +105,19 @@ public class PostSearchDaoImpl implements PostSearchDao {
         params.addValue("id", id);
         String sqlImage = "SELECT image FROM posts WHERE id = :id";
         return jdbc.queryForObject(sqlImage, params, byte[].class);
+    }
+
+    @Override
+    public Integer updateLikes(Long id) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("id", id);
+        String sql = "UPDATE posts SET likes_count = likes_count + 1 WHERE id = :id RETURNING likes_count";
+
+        try {
+            return jdbc.queryForObject(sql, params, Integer.class);
+        } catch (EmptyResultDataAccessException e) {
+            return null;
+        }
     }
 
 }

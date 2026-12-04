@@ -105,11 +105,22 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
+    @Transactional
     public byte[] getImage(Long id) {
         if (!postRepository.existsById(id)) {
             throw new NotFoundException("Post not found");
         }
         return postRepository.getImage(id);
+    }
+
+    @Override
+    @Transactional
+    public Integer addLikes(Long id) {
+        Integer updateLikes = postRepository.updateLikes(id);
+        if (updateLikes == null) {
+            throw new NotFoundException("Post not found");
+        }
+        return updateLikes;
     }
 
     private PostDto toDtoWithCommentsCount(Post post) {
