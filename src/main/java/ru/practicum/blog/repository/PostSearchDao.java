@@ -14,4 +14,6 @@ public interface PostSearchDao {
     Map<Long, Integer> countComments(List<Long> postIds);
 
     int updateImage(Long id, byte[] imageBytes);
+
+    byte[] getImage(Long id);
 }

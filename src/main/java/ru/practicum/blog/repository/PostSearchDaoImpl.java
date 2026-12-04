@@ -98,4 +98,12 @@ public class PostSearchDaoImpl implements PostSearchDao {
         return jdbc.update(sqlImage, params);
     }
 
+    @Override
+    public byte[] getImage(Long id) {
+        MapSqlParameterSource params = new MapSqlParameterSource();
+        params.addValue("id", id);
+        String sqlImage = "SELECT image FROM posts WHERE id = :id";
+        return jdbc.queryForObject(sqlImage, params, byte[].class);
+    }
+
 }

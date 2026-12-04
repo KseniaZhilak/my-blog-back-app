@@ -21,4 +21,6 @@ public interface PostService {
     void deletePost(Long id);
 
     void updatePostImage(MultipartFile image, Long id) throws IOException;
+
+    byte[] getImage(Long id);
 }

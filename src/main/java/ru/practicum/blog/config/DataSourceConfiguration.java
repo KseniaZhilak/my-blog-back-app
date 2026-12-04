@@ -33,7 +33,7 @@ public class DataSourceConfiguration extends AbstractJdbcConfiguration {
         dataSource.setUrl(url);
         dataSource.setUsername(username);
         dataSource.setPassword(password);
-
+        dataSource.setDriverClassName("org.postgresql.Driver");
         return dataSource;
     }
 

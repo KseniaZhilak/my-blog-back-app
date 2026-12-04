@@ -51,6 +51,11 @@ public class PostController {
         postService.updatePostImage(image, id);
     }
 
+    @GetMapping("/{id}/image")
+    public byte[] getImage(@PathVariable Long id) {
+        return postService.getImage(id);
+    }
+
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deletePost(@PathVariable Long id) {

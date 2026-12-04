@@ -104,6 +104,14 @@ public class PostServiceImpl implements PostService {
         }
     }
 
+    @Override
+    public byte[] getImage(Long id) {
+        if (!postRepository.existsById(id)) {
+            throw new NotFoundException("Post not found");
+        }
+        return postRepository.getImage(id);
+    }
+
     private PostDto toDtoWithCommentsCount(Post post) {
         int commentsCount = Math.toIntExact(commentRepository.countByPostId(post.getId()));
         return postMapper.toDto(post, commentsCount);
