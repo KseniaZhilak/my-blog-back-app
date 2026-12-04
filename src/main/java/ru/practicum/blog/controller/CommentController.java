@@ -2,7 +2,9 @@ package ru.practicum.blog.controller;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import ru.practicum.blog.dto.post.CommentCreateDto;
 import ru.practicum.blog.dto.post.CommentDto;
+import ru.practicum.blog.dto.post.CommentUpdateDto;
 import ru.practicum.blog.service.CommentService;
 
 import java.util.List;
@@ -22,10 +24,25 @@ public class CommentController {
         return commentService.getComments(postId);
     }
 
+    @GetMapping("/{postId}/comments/{id}")
+    public CommentDto getComment(@PathVariable Long postId, @PathVariable Long id) {
+        return commentService.getComment(postId, id);
+    }
+
     @DeleteMapping("/{postId}/comments/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void deleteComment(@PathVariable Long postId, @PathVariable Long id) {
         commentService.deleteComment(postId, id);
+    }
+
+    @PostMapping("/{id}/comments")
+    public CommentDto createComment(@PathVariable Long id, @RequestBody CommentCreateDto commentDto) {
+        return commentService.createComment(id, commentDto);
+    }
+
+    @PutMapping("/{postId}/comments/{id}")
+    public CommentDto updateComment(@PathVariable Long postId, @PathVariable Long id, @RequestBody CommentUpdateDto commentDto) {
+        return commentService.updateComment(postId, id, commentDto);
     }
 
 }

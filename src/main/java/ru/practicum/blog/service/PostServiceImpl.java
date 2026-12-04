@@ -1,9 +1,14 @@
 package ru.practicum.blog.service;
 
+import io.micrometer.common.util.StringUtils;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
-import ru.practicum.blog.dto.post.*;
+import ru.practicum.blog.dto.post.PostCreateDto;
+import ru.practicum.blog.dto.post.PostDto;
+import ru.practicum.blog.dto.post.PostUpdateDto;
+import ru.practicum.blog.dto.post.PostsResponseDto;
 import ru.practicum.blog.exceptions.BadRequestException;
 import ru.practicum.blog.exceptions.NotFoundException;
 import ru.practicum.blog.mapper.PostMapper;
@@ -32,7 +37,7 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
-    @Transactional(readOnly = true)
+    @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
     public PostsResponseDto getPosts(String search, Integer pageNumber, Integer pageSize) {
         if (pageNumber < 1 || pageSize < 1) {
             throw new BadRequestException("pageNumber and pageSize must be >= 1");
@@ -44,7 +49,7 @@ public class PostServiceImpl implements PostService {
         List<Long> ids = longList.stream().map(Post::getId).toList();
         Map<Long, Integer> countComments = postRepository.countComments(ids);
         List<PostDto> dtoList = longList.stream().map(
-                post -> postMapper.toDto(post, countComments.getOrDefault(post.getId(), 0))
+                post -> postMapper.toShortDto(post, countComments.getOrDefault(post.getId(), 0))
         ).toList();
 
         Integer lastPage = Math.ceilDiv(postRepository.count(parsedTitle, parsedTags), pageSize);
@@ -126,8 +131,9 @@ public class PostServiceImpl implements PostService {
     }
 
     private String getSearchQuery(String search) {
-        return Arrays.stream(search.split(" "))
+        return Arrays.stream(search.split("\\s+"))
                 .filter(e -> !e.startsWith("#"))
+                .filter(StringUtils::isNotBlank)
                 .collect(Collectors.joining(" "));
     }
 
@@ -135,6 +141,7 @@ public class PostServiceImpl implements PostService {
         return Arrays.stream(tags.split(" "))
                 .filter(e -> e.length() > 1)
                 .filter(e -> e.startsWith("#"))
+                .map(e -> e.substring(1))
                 .distinct()
                 .toList();
     }

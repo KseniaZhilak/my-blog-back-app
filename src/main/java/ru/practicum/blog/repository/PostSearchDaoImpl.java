@@ -1,7 +1,6 @@
 package ru.practicum.blog.repository;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcOperations;
@@ -113,11 +112,8 @@ public class PostSearchDaoImpl implements PostSearchDao {
         params.addValue("id", id);
         String sql = "UPDATE posts SET likes_count = likes_count + 1 WHERE id = :id RETURNING likes_count";
 
-        try {
-            return jdbc.queryForObject(sql, params, Integer.class);
-        } catch (EmptyResultDataAccessException e) {
-            return null;
-        }
+        List<Integer> result = jdbc.query(sql, params, (rs, i) -> rs.getInt(1));
+        return result.isEmpty() ? null : result.getFirst();
     }
 
 }
