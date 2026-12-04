@@ -3,10 +3,7 @@ package ru.practicum.blog.service;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
-import ru.practicum.blog.dto.post.PostCreateDto;
-import ru.practicum.blog.dto.post.PostDto;
-import ru.practicum.blog.dto.post.PostUpdateDto;
-import ru.practicum.blog.dto.post.PostsResponseDto;
+import ru.practicum.blog.dto.post.*;
 import ru.practicum.blog.exceptions.BadRequestException;
 import ru.practicum.blog.exceptions.NotFoundException;
 import ru.practicum.blog.mapper.PostMapper;
@@ -105,7 +102,7 @@ public class PostServiceImpl implements PostService {
     }
 
     @Override
-    @Transactional
+    @Transactional(readOnly = true)
     public byte[] getImage(Long id) {
         if (!postRepository.existsById(id)) {
             throw new NotFoundException("Post not found");

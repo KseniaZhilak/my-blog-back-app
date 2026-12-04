@@ -4,10 +4,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
-import ru.practicum.blog.dto.post.PostCreateDto;
-import ru.practicum.blog.dto.post.PostDto;
-import ru.practicum.blog.dto.post.PostUpdateDto;
-import ru.practicum.blog.dto.post.PostsResponseDto;
+import ru.practicum.blog.dto.post.*;
 import ru.practicum.blog.service.PostService;
 
 import java.io.IOException;

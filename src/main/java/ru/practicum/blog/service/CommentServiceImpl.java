@@ -2,17 +2,38 @@ package ru.practicum.blog.service;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import ru.practicum.blog.dto.post.CommentDto;
 import ru.practicum.blog.exceptions.NotFoundException;
+import ru.practicum.blog.mapper.CommentMapper;
 import ru.practicum.blog.model.Comment;
 import ru.practicum.blog.repository.CommentRepository;
+import ru.practicum.blog.repository.PostRepository;
+
+import java.util.List;
 
 @Service
 public class CommentServiceImpl implements CommentService {
 
     private final CommentRepository commentRepository;
+    private final PostRepository postRepository;
+    private final CommentMapper commentMapper;
 
-    public CommentServiceImpl(CommentRepository commentRepository) {
+    public CommentServiceImpl(CommentRepository commentRepository,
+                              PostRepository postRepository, CommentMapper commentMapper) {
         this.commentRepository = commentRepository;
+        this.postRepository = postRepository;
+        this.commentMapper = commentMapper;
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<CommentDto> getComments(Long postId) {
+        if (!postRepository.existsById(postId)) {
+            throw new NotFoundException("Post not found");
+        }
+        return commentRepository.findByPostId(postId).stream()
+                .map(commentMapper::toDto)
+                .toList();
     }
 
     @Override
