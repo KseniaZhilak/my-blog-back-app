@@ -12,4 +12,6 @@ public interface PostSearchDao {
     Integer count(String search, List<String> tags);
 
     Map<Long, Integer> countComments(List<Long> postIds);
+
+    int updateImage(Long id, byte[] imageBytes);
 }

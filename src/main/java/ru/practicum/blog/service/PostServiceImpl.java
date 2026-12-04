@@ -2,6 +2,7 @@ package ru.practicum.blog.service;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 import ru.practicum.blog.dto.post.PostCreateDto;
 import ru.practicum.blog.dto.post.PostDto;
 import ru.practicum.blog.dto.post.PostUpdateDto;
@@ -13,6 +14,7 @@ import ru.practicum.blog.model.Post;
 import ru.practicum.blog.repository.CommentRepository;
 import ru.practicum.blog.repository.PostRepository;
 
+import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
@@ -88,6 +90,18 @@ public class PostServiceImpl implements PostService {
             throw new NotFoundException("Post not found");
         }
         postRepository.deleteById(id);
+    }
+
+    @Override
+    @Transactional
+    public void updatePostImage(MultipartFile image, Long id) throws IOException {
+        if (image.isEmpty()) {
+            throw new BadRequestException("Image is empty");
+        }
+        int updateImage = postRepository.updateImage(id, image.getBytes());
+        if (updateImage == 0) {
+            throw new NotFoundException("Post not found");
+        }
     }
 
     private PostDto toDtoWithCommentsCount(Post post) {
