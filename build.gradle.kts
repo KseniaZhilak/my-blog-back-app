@@ -29,6 +29,8 @@ val mockitoVersion = "5.20.0"
 val jsonPathVersion = "2.10.0"
 val mapstructVersion = "1.6.3"
 val lombokMapstructBindingVersion = "0.2.0"
+val slf4jVersion = "2.0.16"
+val logbackVersion = "1.5.18"
 
 dependencies {
     // BOM-ы: версии отдельных модулей берутся из них
@@ -40,6 +42,11 @@ dependencies {
     implementation("org.springframework:spring-webmvc")
     implementation("com.fasterxml.jackson.core:jackson-databind")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
+    implementation("org.springframework:spring-aop")
+    implementation("org.aspectj:aspectjweaver:1.9.22.1")
+
+    implementation("org.slf4j:slf4j-api:$slf4jVersion")
+    runtimeOnly("ch.qos.logback:logback-classic:$logbackVersion")
 
     implementation("org.springframework.data:spring-data-jdbc")
     implementation("org.hibernate.validator:hibernate-validator:$hibernateValidatorVersion")
