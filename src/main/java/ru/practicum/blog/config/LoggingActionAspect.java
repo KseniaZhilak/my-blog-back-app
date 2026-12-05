@@ -28,7 +28,7 @@ public class LoggingActionAspect {
         long start = System.currentTimeMillis();
         try {
             Object result = joinPoint.proceed();
-            log.debug("{} завершён за {} мс, результат: {}", method, System.currentTimeMillis() - start, descImage(result));
+            log.debug("{} завершён за {} мс, результат: {}", method, System.currentTimeMillis() - start, descValue(result));
             return result;
         } catch (Throwable e) {
             log.warn("{} завершился с ошибкой за {} мс: {}", method, System.currentTimeMillis() - start, e.getMessage());
@@ -38,11 +38,11 @@ public class LoggingActionAspect {
 
     private String descArgs(Object[] args) {
         return Arrays.stream(args)
-                .map(this::descImage)
+                .map(this::descValue)
                 .collect(Collectors.joining(", ", "[", "]"));
     }
 
-    private String descImage(Object obj) {
+    private String descValue(Object obj) {
         if (obj instanceof MultipartFile file) {
             return "file " + file.getOriginalFilename() + ", " + file.getSize() + " bytes)";
         }
