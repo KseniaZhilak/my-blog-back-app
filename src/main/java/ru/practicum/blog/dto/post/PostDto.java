@@ -1,10 +1,14 @@
 package ru.practicum.blog.dto.post;
 
+import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.List;
 
 @Data
+@AllArgsConstructor
+@NoArgsConstructor
 public class PostDto {
 
     private Long id;
