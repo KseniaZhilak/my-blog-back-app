@@ -1,5 +1,6 @@
 package ru.practicum.blog.controller;
 
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import ru.practicum.blog.dto.post.CommentCreateDto;
@@ -36,12 +37,12 @@ public class CommentController {
     }
 
     @PostMapping("/{id}/comments")
-    public CommentDto createComment(@PathVariable Long id, @RequestBody CommentCreateDto commentDto) {
+    public CommentDto createComment(@PathVariable Long id, @RequestBody @Valid CommentCreateDto commentDto) {
         return commentService.createComment(id, commentDto);
     }
 
     @PutMapping("/{postId}/comments/{id}")
-    public CommentDto updateComment(@PathVariable Long postId, @PathVariable Long id, @RequestBody CommentUpdateDto commentDto) {
+    public CommentDto updateComment(@PathVariable Long postId, @PathVariable Long id, @RequestBody @Valid CommentUpdateDto commentDto) {
         return commentService.updateComment(postId, id, commentDto);
     }
 

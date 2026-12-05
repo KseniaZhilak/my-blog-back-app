@@ -63,6 +63,8 @@ dependencies {
     testImplementation("org.assertj:assertj-core:$assertjVersion")
     testImplementation("org.mockito:mockito-junit-jupiter:$mockitoVersion")
     testImplementation("com.jayway.jsonpath:json-path:$jsonPathVersion")
+    testImplementation("org.hamcrest:hamcrest:3.0")
+    testRuntimeOnly("org.glassfish.expressly:expressly:5.0.0")
 
 }
 
