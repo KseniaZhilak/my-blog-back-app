@@ -133,7 +133,7 @@ class CommentServiceImplTest {
         CommentDto dto = commentDto(1L, 10L, "Updated comment text");
 
         when(postRepository.existsById(10L)).thenReturn(true);
-        when(commentRepository.findById(1L)).thenReturn(Optional.of(comment));
+        when(commentRepository.findByPostIdAndId(10L, 1L)).thenReturn(Optional.of(comment));
         when(commentRepository.save(comment)).thenReturn(saved);
         when(commentMapper.toDto(saved)).thenReturn(dto);
 
@@ -145,25 +145,28 @@ class CommentServiceImplTest {
     }
 
     @Test
-    void updateComment_whenPostNotFound_throwsNotFound() {
-        CommentUpdateDto updateDto = new CommentUpdateDto();
-        updateDto.setText("Updated comment text");
-        when(postRepository.existsById(99L)).thenReturn(false);
-
-        assertThrows(NotFoundException.class, () -> commentService.updateComment(99L, 1L, updateDto));
-
-        verifyNoInteractions(commentRepository, commentMapper);
-    }
-
-    @Test
     void updateComment_whenCommentNotFound_throwsNotFound() {
         CommentUpdateDto updateDto = new CommentUpdateDto();
         updateDto.setText("Updated comment text");
         when(postRepository.existsById(10L)).thenReturn(true);
-        when(commentRepository.findById(99L)).thenReturn(Optional.empty());
+        when(commentRepository.findByPostIdAndId(10L, 99L)).thenReturn(Optional.empty());
 
         assertThrows(NotFoundException.class, () -> commentService.updateComment(10L, 99L, updateDto));
 
+        verify(commentRepository, never()).save(any());
+        verifyNoInteractions(commentMapper);
+    }
+
+    @Test
+    void updateComment_whenCommentBelongsToAnotherPost_throwsNotFound() {
+        CommentUpdateDto updateDto = new CommentUpdateDto();
+        updateDto.setText("Updated comment text");
+        when(postRepository.existsById(10L)).thenReturn(true);
+        when(commentRepository.findByPostIdAndId(10L, 3L)).thenReturn(Optional.empty());
+
+        assertThrows(NotFoundException.class, () -> commentService.updateComment(10L, 3L, updateDto));
+
+        verify(commentRepository, never()).findById(any());
         verify(commentRepository, never()).save(any());
         verifyNoInteractions(commentMapper);
     }

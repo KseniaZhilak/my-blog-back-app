@@ -58,10 +58,8 @@ public class CommentServiceImpl implements CommentService {
     @Override
     @Transactional
     public CommentDto updateComment(Long postId, Long id, CommentUpdateDto commentDto) {
-        if (!postRepository.existsById(postId)) {
-            throw new NotFoundException("Post not found");
-        }
-        Comment comment = commentRepository.findById(id).orElseThrow(() -> new NotFoundException("Comment not found"));
+        Comment comment = commentRepository.findByPostIdAndId(postId, id)
+                .orElseThrow(() -> new NotFoundException("Comment not found"));
         commentMapper.updateComment(commentDto, comment);
         Comment saved = commentRepository.save(comment);
         return commentMapper.toDto(saved);

@@ -108,12 +108,13 @@ public class PostSearchDaoImpl implements PostSearchDao {
 
     @Override
     public Integer updateLikes(Long id) {
-        MapSqlParameterSource params = new MapSqlParameterSource();
-        params.addValue("id", id);
-        String sql = "UPDATE posts SET likes_count = likes_count + 1 WHERE id = :id RETURNING likes_count";
+        MapSqlParameterSource params = new MapSqlParameterSource("id", id);
 
-        List<Integer> result = jdbc.query(sql, params, (rs, i) -> rs.getInt(1));
-        return result.isEmpty() ? null : result.getFirst();
+        int updated = jdbc.update("UPDATE posts SET likes_count = likes_count + 1 WHERE id = :id", params);
+        if (updated == 0) {
+            return null;
+        }
+        return jdbc.queryForObject("SELECT likes_count FROM posts WHERE id = :id", params, Integer.class);
     }
 
 }
