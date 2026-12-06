@@ -13,8 +13,10 @@ import ru.practicum.blog.exceptions.BadRequestException;
 import ru.practicum.blog.exceptions.NotFoundException;
 import ru.practicum.blog.mapper.PostMapper;
 import ru.practicum.blog.model.Post;
+import ru.practicum.blog.model.PostUpdate;
 import ru.practicum.blog.repository.CommentRepository;
 import ru.practicum.blog.repository.PostRepository;
+import ru.practicum.blog.repository.PostUpdateRepository;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -27,12 +29,14 @@ public class PostServiceImpl implements PostService {
 
     private final PostRepository postRepository;
     private final CommentRepository commentRepository;
+    private final PostUpdateRepository postUpdateRepository;
     private final PostMapper postMapper;
 
     public PostServiceImpl(PostRepository postRepository,
-                           CommentRepository commentRepository, PostMapper postMapper) {
+                           CommentRepository commentRepository, PostUpdateRepository postUpdateRepository, PostMapper postMapper) {
         this.postRepository = postRepository;
         this.commentRepository = commentRepository;
+        this.postUpdateRepository = postUpdateRepository;
         this.postMapper = postMapper;
     }
 
@@ -78,11 +82,11 @@ public class PostServiceImpl implements PostService {
         if (!id.equals(postDto.getId())) {
             throw new BadRequestException("Id in path and body don't match");
         }
-        Post entity = postRepository.findById(id)
+        PostUpdate entity = postUpdateRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Post not found"));
         postMapper.updatePost(postDto, entity);
-        postRepository.save(entity);
-        return toDtoWithCommentsCount(entity);
+        postUpdateRepository.save(entity);
+        return getPost(entity.getId());
     }
 
     @Override

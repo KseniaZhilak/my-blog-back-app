@@ -16,9 +16,11 @@ import ru.practicum.blog.exceptions.BadRequestException;
 import ru.practicum.blog.exceptions.NotFoundException;
 import ru.practicum.blog.mapper.PostMapper;
 import ru.practicum.blog.model.Post;
+import ru.practicum.blog.model.PostUpdate;
 import ru.practicum.blog.model.Tag;
 import ru.practicum.blog.repository.CommentRepository;
 import ru.practicum.blog.repository.PostRepository;
+import ru.practicum.blog.repository.PostUpdateRepository;
 
 import java.io.IOException;
 import java.util.List;
@@ -37,6 +39,8 @@ class PostServiceImplTest {
 
     @Autowired
     PostRepository postRepository;
+    @Autowired
+    PostUpdateRepository postUpdateRepository;
     @Autowired
     CommentRepository commentRepository;
     @Autowired
@@ -160,18 +164,20 @@ class PostServiceImplTest {
     @Test
     void updatePost_whenExists_updatesAndReturnsDto() {
         PostUpdateDto updateDto = updateDto(1L);
-        Post entity = new Post(1L, "Old", "Old text", 2, Set.of());
+        PostUpdate entity = new PostUpdate(1L, "Old", "Old text", Set.of());
+        Post entityWithLike = new Post(1L, "Old", "Old text", 2, Set.of());
         PostDto dto = new PostDto(1L, "New", "New text here", List.of("tag"), 2, 3);
 
-        when(postRepository.findById(1L)).thenReturn(Optional.of(entity));
+        when(postUpdateRepository.findById(1L)).thenReturn(Optional.of(entity));
         when(commentRepository.countByPostId(1L)).thenReturn(3L);
-        when(postMapper.toDto(entity, 3)).thenReturn(dto);
+        when(postMapper.toDto(entityWithLike, 3)).thenReturn(dto);
+        when(postRepository.findById(1L)).thenReturn(Optional.of(entityWithLike));
 
         PostDto result = postService.updatePost(updateDto, 1L);
 
         assertSame(dto, result);
         verify(postMapper).updatePost(updateDto, entity);
-        verify(postRepository).save(entity);
+        verify(postUpdateRepository).save(entity);
         verify(commentRepository).countByPostId(1L);
     }
 

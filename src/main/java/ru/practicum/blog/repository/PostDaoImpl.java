@@ -12,7 +12,7 @@ import java.util.*;
 
 @Repository
 @RequiredArgsConstructor
-public class PostSearchDaoImpl implements PostSearchDao {
+public class PostDaoImpl implements PostDao {
 
     private final NamedParameterJdbcOperations jdbc;
 

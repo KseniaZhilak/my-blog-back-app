@@ -5,7 +5,7 @@ import ru.practicum.blog.model.Post;
 import java.util.List;
 import java.util.Map;
 
-public interface PostSearchDao {
+public interface PostDao {
 
     List<Post> search(String search, List<String> tags, Integer pageNumber, Integer pageSize);
 

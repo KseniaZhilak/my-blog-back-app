@@ -9,6 +9,7 @@ import ru.practicum.blog.mapper.CommentMapper;
 import ru.practicum.blog.mapper.PostMapper;
 import ru.practicum.blog.repository.CommentRepository;
 import ru.practicum.blog.repository.PostRepository;
+import ru.practicum.blog.repository.PostUpdateRepository;
 
 @Configuration
 @ComponentScan("ru.practicum.blog.service")
@@ -18,6 +19,12 @@ public class AppTestConfig {
     @Primary
     public PostRepository postRepository() {
         return Mockito.mock(PostRepository.class);
+    }
+
+    @Bean
+    @Primary
+    public PostUpdateRepository postUpdateRepository() {
+        return Mockito.mock(PostUpdateRepository.class);
     }
 
     @Bean

@@ -9,6 +9,7 @@ import ru.practicum.blog.dto.post.PostDto;
 import ru.practicum.blog.dto.post.PostUpdateDto;
 import ru.practicum.blog.dto.post.PostsResponseDto;
 import ru.practicum.blog.model.Post;
+import ru.practicum.blog.model.PostUpdate;
 import ru.practicum.blog.model.Tag;
 
 import java.util.ArrayList;
@@ -32,8 +33,7 @@ public interface PostMapper {
     Post toEntity(PostCreateDto dto);
 
     @Mapping(target = "id", ignore = true)
-    @Mapping(target = "likesCount", ignore = true)
-    void updatePost(PostUpdateDto dto, @MappingTarget Post post);
+    void updatePost(PostUpdateDto dto, @MappingTarget PostUpdate post);
 
     PostsResponseDto toPostsResponseDto(List<PostDto> posts, Boolean hasPrev, Boolean hasNext, Integer lastPage);
 
