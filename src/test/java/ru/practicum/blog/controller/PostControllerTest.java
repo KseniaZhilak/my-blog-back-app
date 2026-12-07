@@ -91,6 +91,14 @@ class PostControllerTest {
     }
 
     @Test
+    void getPosts_whenLimitServiceThrowsBadRequest_returns400() throws Exception {
+        when(postService.getPosts("", 1, 105)).thenThrow(new BadRequestException("pageSize must be <= 100"));
+
+        mockMvc.perform(MockMvcRequestBuilders.get("/api/posts").param("pageSize", "105"))
+                .andExpect(MockMvcResultMatchers.status().isBadRequest());
+    }
+
+    @Test
     void getPost_returns200AndJson() throws Exception {
         PostDto dto = new PostDto(1L, "Title", "Text", List.of("tag"), 1, 4);
         when(postService.getPost(1L)).thenReturn(dto);

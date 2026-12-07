@@ -10,7 +10,7 @@ import java.io.IOException;
 
 public interface PostService {
 
-    PostsResponseDto getPosts(String search, Integer pageNumber, Integer pageSize);
+    PostsResponseDto getPosts(String search, long pageNumber, long pageSize);
 
     PostDto getPost(Long id);
 

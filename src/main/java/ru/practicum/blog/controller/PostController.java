@@ -1,6 +1,8 @@
 package ru.practicum.blog.controller;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
@@ -25,8 +27,8 @@ public class PostController {
     @GetMapping
     public PostsResponseDto getPosts(
             @RequestParam(defaultValue = "") String search,
-            @RequestParam(defaultValue = "1") Integer pageNumber,
-            @RequestParam(defaultValue = "5") Integer pageSize) {
+            @RequestParam(defaultValue = "1") @Min(1) long pageNumber,
+            @RequestParam(defaultValue = "5") @Min(1) @Max(100) long pageSize) {
         return postService.getPosts(search, pageNumber, pageSize);
     }
 

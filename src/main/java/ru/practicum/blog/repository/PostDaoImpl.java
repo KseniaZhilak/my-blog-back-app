@@ -17,7 +17,7 @@ public class PostDaoImpl implements PostDao {
     private final NamedParameterJdbcOperations jdbc;
 
     @Override
-    public List<Post> search(String search, List<String> tags, Integer pageNumber, Integer pageSize) {
+    public List<Post> search(String search, List<String> tags, long pageNumber, long pageSize) {
         MapSqlParameterSource params = new MapSqlParameterSource()
                 .addValue("pageSize", pageSize)
                 .addValue("offset", (pageNumber - 1) * pageSize)

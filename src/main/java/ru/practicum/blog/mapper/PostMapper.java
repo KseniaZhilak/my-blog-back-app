@@ -35,7 +35,7 @@ public interface PostMapper {
     @Mapping(target = "id", ignore = true)
     void updatePost(PostUpdateDto dto, @MappingTarget PostUpdate post);
 
-    PostsResponseDto toPostsResponseDto(List<PostDto> posts, Boolean hasPrev, Boolean hasNext, Integer lastPage);
+    PostsResponseDto toPostsResponseDto(List<PostDto> posts, Boolean hasPrev, Boolean hasNext, long lastPage);
 
     default List<String> tagsToStrings(Set<Tag> tags) {
         return tags == null ? new ArrayList<>() : tags.stream().map(Tag::tag).sorted().toList();

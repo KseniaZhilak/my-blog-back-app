@@ -7,7 +7,7 @@ import java.util.Map;
 
 public interface PostDao {
 
-    List<Post> search(String search, List<String> tags, Integer pageNumber, Integer pageSize);
+    List<Post> search(String search, List<String> tags, long pageNumber, long pageSize);
 
     Integer count(String search, List<String> tags);
 

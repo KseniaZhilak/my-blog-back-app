@@ -42,7 +42,7 @@ public class PostServiceImpl implements PostService {
 
     @Override
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
-    public PostsResponseDto getPosts(String search, Integer pageNumber, Integer pageSize) {
+    public PostsResponseDto getPosts(String search, long pageNumber, long pageSize) {
         if (pageNumber < 1 || pageSize < 1) {
             throw new BadRequestException("pageNumber and pageSize must be >= 1");
         }
@@ -56,7 +56,7 @@ public class PostServiceImpl implements PostService {
                 post -> postMapper.toShortDto(post, countComments.getOrDefault(post.getId(), 0))
         ).toList();
 
-        Integer lastPage = Math.ceilDiv(postRepository.count(parsedTitle, parsedTags), pageSize);
+        long lastPage = Math.toIntExact(Math.ceilDiv(postRepository.count(parsedTitle, parsedTags), pageSize));
         return postMapper.toPostsResponseDto(dtoList, pageNumber > 1, pageNumber < lastPage, lastPage);
     }
 
