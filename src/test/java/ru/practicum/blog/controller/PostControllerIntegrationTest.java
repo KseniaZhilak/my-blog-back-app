@@ -257,8 +257,8 @@ public class PostControllerIntegrationTest {
 
         mockMvc.perform(get("/api/posts/2"))
                 .andExpect(MockMvcResultMatchers.status().isOk())
-                .andExpect(MockMvcResultMatchers
-                        .jsonPath("$.likesCount").value(1));
+                .andExpect(MockMvcResultMatchers.jsonPath("$.likesCount").value(1))
+                .andExpect(MockMvcResultMatchers.jsonPath("$.title").value("Новый заголовок"));
 
     }
 
