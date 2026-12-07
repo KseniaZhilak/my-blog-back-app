@@ -15,10 +15,18 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 import ru.practicum.blog.config.DataSourceConfiguration;
 import ru.practicum.blog.config.IntegrationTestConfig;
+import ru.practicum.blog.dto.post.PostUpdateDto;
+import ru.practicum.blog.service.PostService;
+
+import java.util.Collections;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
 
 import static org.hamcrest.Matchers.hasSize;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -32,6 +40,8 @@ public class PostControllerIntegrationTest {
     private WebApplicationContext wac;
     @Autowired
     private JdbcTemplate jdbcTemplate;
+    @Autowired
+    private PostService postService;
 
     private MockMvc mockMvc;
 
@@ -47,7 +57,7 @@ public class PostControllerIntegrationTest {
                 """);
         jdbcTemplate.execute("""
                     INSERT INTO posts (title, text, likes_count)
-                    VALUES ('Тестовый','Длинный текст описания',25)
+                    VALUES ('Тестовый','Длинный текст описания',0)
                 """);
     }
 
@@ -206,6 +216,50 @@ public class PostControllerIntegrationTest {
     void getPosts_whenPageNumberInvalid_returns400() throws Exception {
         mockMvc.perform(get("/api/posts").param("pageNumber", "0"))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void shouldKeepLikeWhenUpdatingPostConcurrently() throws Exception {
+        ExecutorService executor = Executors.newFixedThreadPool(2);
+        CountDownLatch startLatch = new CountDownLatch(1);
+        CountDownLatch doneLatch = new CountDownLatch(2);
+        AtomicReference<Throwable> error = new AtomicReference<>();
+
+        PostUpdateDto updateDto = new PostUpdateDto(2L, "Новый заголовок", "Новый текст", Collections.emptyList());
+
+        executor.submit(() -> {
+            try {
+                startLatch.await();
+                postService.updatePost(updateDto, 2L);
+            } catch (Throwable ex) {
+                error.set(ex);
+            } finally {
+                doneLatch.countDown();
+            }
+        });
+
+        executor.submit(() -> {
+            try {
+                startLatch.await();
+                postService.addLikes(2L);
+            } catch (Throwable ex) {
+                error.set(ex);
+            } finally {
+                doneLatch.countDown();
+            }
+        });
+
+        startLatch.countDown();
+        assertTrue(doneLatch.await(5, TimeUnit.SECONDS));
+        executor.shutdown();
+
+        assertNull(error.get());
+
+        mockMvc.perform(get("/api/posts/2"))
+                .andExpect(MockMvcResultMatchers.status().isOk())
+                .andExpect(MockMvcResultMatchers
+                        .jsonPath("$.likesCount").value(1));
+
     }
 
     private void insertTags() {
