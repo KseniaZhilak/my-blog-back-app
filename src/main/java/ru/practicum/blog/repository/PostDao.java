@@ -1,0 +1,21 @@
+package ru.practicum.blog.repository;
+
+import ru.practicum.blog.model.Post;
+
+import java.util.List;
+import java.util.Map;
+
+public interface PostDao {
+
+    List<Post> search(String search, List<String> tags, long pageNumber, long pageSize);
+
+    Integer count(String search, List<String> tags);
+
+    Map<Long, Integer> countComments(List<Long> postIds);
+
+    int updateImage(Long id, byte[] imageBytes);
+
+    byte[] getImage(Long id);
+
+    Integer updateLikes(Long id);
+}
