@@ -20,7 +20,6 @@ import ru.practicum.blog.dto.post.PostCreateDto;
 import ru.practicum.blog.dto.post.PostDto;
 import ru.practicum.blog.dto.post.PostUpdateDto;
 import ru.practicum.blog.dto.post.PostsResponseDto;
-import ru.practicum.blog.exceptions.BadRequestException;
 import ru.practicum.blog.exceptions.NotFoundException;
 import ru.practicum.blog.service.PostService;
 
@@ -83,20 +82,22 @@ class PostControllerTest {
     }
 
     @Test
-    void getPosts_whenServiceThrowsBadRequest_returns400() throws Exception {
-        when(postService.getPosts("", 0, 5)).thenThrow(new BadRequestException("pageNumber and pageSize must be >= 1"));
-
+    void getPosts_whenThrowsBadRequest_returns400() throws Exception {
         mockMvc.perform(MockMvcRequestBuilders.get("/api/posts").param("pageNumber", "0"))
                 .andExpect(MockMvcResultMatchers.status().isBadRequest());
+
+        verify(postService, times(0)).getPosts(any(String.class), any(Long.class), any(Long.class));
+
     }
 
     @Test
     void getPosts_whenLimitServiceThrowsBadRequest_returns400() throws Exception {
-        when(postService.getPosts("", 1, 105)).thenThrow(new BadRequestException("pageSize must be <= 100"));
-
         mockMvc.perform(MockMvcRequestBuilders.get("/api/posts").param("pageSize", "105"))
                 .andExpect(MockMvcResultMatchers.status().isBadRequest());
+
+        verify(postService, times(0)).getPosts(any(String.class), any(Long.class), any(Long.class));
     }
+
 
     @Test
     void getPost_returns200AndJson() throws Exception {
