@@ -1,13 +1,11 @@
 package ru.practicum.blog.service;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.mock.web.MockMultipartFile;
-import org.springframework.test.context.ContextConfiguration;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
-import ru.practicum.blog.config.AppTestConfig;
 import ru.practicum.blog.dto.post.PostCreateDto;
 import ru.practicum.blog.dto.post.PostDto;
 import ru.practicum.blog.dto.post.PostUpdateDto;
@@ -33,26 +31,20 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.*;
 
-@ExtendWith(SpringExtension.class)
-@ContextConfiguration(classes = AppTestConfig.class)
+@ExtendWith(MockitoExtension.class)
 class PostServiceImplTest {
 
-    @Autowired
+    @Mock
     PostRepository postRepository;
-    @Autowired
+    @Mock
     PostUpdateRepository postUpdateRepository;
-    @Autowired
+    @Mock
     CommentRepository commentRepository;
-    @Autowired
+    @Mock
     PostMapper postMapper;
 
-    @Autowired
+    @InjectMocks
     PostServiceImpl postService;
-
-    @BeforeEach
-    void resetMocks() {
-        reset(postRepository, commentRepository, postMapper);
-    }
 
     @Test
     void getPosts_parsesSearchAndBuildsResponse() {
@@ -193,11 +185,11 @@ class PostServiceImplTest {
     @Test
     void updatePost_whenNotFound_throwsNotFound() {
         PostUpdateDto updateDto = updateDto(99L);
-        when(postRepository.findById(99L)).thenReturn(Optional.empty());
+        when(postUpdateRepository.findById(99L)).thenReturn(Optional.empty());
 
         assertThrows(NotFoundException.class, () -> postService.updatePost(updateDto, 99L));
 
-        verify(postRepository, never()).save(any());
+        verify(postUpdateRepository, never()).save(any());
         verifyNoInteractions(postMapper, commentRepository);
     }
 

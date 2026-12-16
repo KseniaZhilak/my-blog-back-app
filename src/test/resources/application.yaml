@@ -1,0 +1,8 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:blog;MODE=PostgreSQL;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+    username: sa
+    password:
+  test:
+    database:
+      replace: none

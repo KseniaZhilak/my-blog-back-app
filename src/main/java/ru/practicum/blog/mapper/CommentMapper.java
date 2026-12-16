@@ -3,9 +3,9 @@ package ru.practicum.blog.mapper;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
-import ru.practicum.blog.dto.post.CommentCreateDto;
-import ru.practicum.blog.dto.post.CommentDto;
-import ru.practicum.blog.dto.post.CommentUpdateDto;
+import ru.practicum.blog.dto.comment.CommentCreateDto;
+import ru.practicum.blog.dto.comment.CommentDto;
+import ru.practicum.blog.dto.comment.CommentUpdateDto;
 import ru.practicum.blog.model.Comment;
 
 import static org.mapstruct.MappingConstants.ComponentModel.SPRING;

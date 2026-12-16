@@ -1,21 +1,15 @@
 package ru.practicum.blog.controller;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
-import org.springframework.test.context.ContextConfiguration;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
-import org.springframework.test.context.web.WebAppConfiguration;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
-import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import org.springframework.web.context.WebApplicationContext;
-import ru.practicum.blog.config.WebTestConfig;
 import ru.practicum.blog.dto.post.PostCreateDto;
 import ru.practicum.blog.dto.post.PostDto;
 import ru.practicum.blog.dto.post.PostUpdateDto;
@@ -29,23 +23,14 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
-@ExtendWith(SpringExtension.class)
-@ContextConfiguration(classes = WebTestConfig.class)
-@WebAppConfiguration
+@WebMvcTest(PostController.class)
 class PostControllerTest {
 
-    @Autowired
-    private WebApplicationContext context;
-    @Autowired
+    @MockitoBean
     private PostService postService;
 
+    @Autowired
     private MockMvc mockMvc;
-
-    @BeforeEach
-    void setUp() {
-        mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
-        reset(postService);
-    }
 
     @Test
     void getPosts_passesParamsAndReturnsJson() throws Exception {
@@ -97,7 +82,6 @@ class PostControllerTest {
 
         verify(postService, times(0)).getPosts(any(String.class), any(Long.class), any(Long.class));
     }
-
 
     @Test
     void getPost_returns200AndJson() throws Exception {

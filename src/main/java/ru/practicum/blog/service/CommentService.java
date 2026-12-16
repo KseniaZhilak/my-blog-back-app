@@ -1,8 +1,8 @@
 package ru.practicum.blog.service;
 
-import ru.practicum.blog.dto.post.CommentCreateDto;
-import ru.practicum.blog.dto.post.CommentDto;
-import ru.practicum.blog.dto.post.CommentUpdateDto;
+import ru.practicum.blog.dto.comment.CommentCreateDto;
+import ru.practicum.blog.dto.comment.CommentDto;
+import ru.practicum.blog.dto.comment.CommentUpdateDto;
 
 import java.util.List;
 

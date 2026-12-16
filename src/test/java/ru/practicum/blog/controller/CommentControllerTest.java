@@ -1,22 +1,16 @@
 package ru.practicum.blog.controller;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
-import org.springframework.test.context.ContextConfiguration;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
-import org.springframework.test.context.web.WebAppConfiguration;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
-import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import org.springframework.web.context.WebApplicationContext;
-import ru.practicum.blog.config.WebTestConfig;
-import ru.practicum.blog.dto.post.CommentCreateDto;
-import ru.practicum.blog.dto.post.CommentDto;
-import ru.practicum.blog.dto.post.CommentUpdateDto;
+import ru.practicum.blog.dto.comment.CommentCreateDto;
+import ru.practicum.blog.dto.comment.CommentDto;
+import ru.practicum.blog.dto.comment.CommentUpdateDto;
 import ru.practicum.blog.exceptions.NotFoundException;
 import ru.practicum.blog.service.CommentService;
 
@@ -26,23 +20,14 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.*;
 
-@ExtendWith(SpringExtension.class)
-@ContextConfiguration(classes = WebTestConfig.class)
-@WebAppConfiguration
+@WebMvcTest(CommentController.class)
 class CommentControllerTest {
 
-    @Autowired
-    private WebApplicationContext context;
-    @Autowired
+    @MockitoBean
     private CommentService commentService;
 
+    @Autowired
     private MockMvc mockMvc;
-
-    @BeforeEach
-    void setUp() {
-        mockMvc = MockMvcBuilders.webAppContextSetup(context).build();
-        reset(commentService);
-    }
 
     @Test
     void getComments_returns200AndList() throws Exception {
