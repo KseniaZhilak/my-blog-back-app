@@ -1,15 +1,13 @@
 package ru.practicum.blog.service;
 
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.test.context.ContextConfiguration;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
-import ru.practicum.blog.config.AppTestConfig;
-import ru.practicum.blog.dto.post.CommentCreateDto;
-import ru.practicum.blog.dto.post.CommentDto;
-import ru.practicum.blog.dto.post.CommentUpdateDto;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+import ru.practicum.blog.dto.comment.CommentCreateDto;
+import ru.practicum.blog.dto.comment.CommentDto;
+import ru.practicum.blog.dto.comment.CommentUpdateDto;
 import ru.practicum.blog.exceptions.NotFoundException;
 import ru.practicum.blog.mapper.CommentMapper;
 import ru.practicum.blog.model.Comment;
@@ -25,24 +23,18 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-@ExtendWith(SpringExtension.class)
-@ContextConfiguration(classes = AppTestConfig.class)
+@ExtendWith(MockitoExtension.class)
 class CommentServiceImplTest {
 
-    @Autowired
+    @Mock
     PostRepository postRepository;
-    @Autowired
+    @Mock
     CommentRepository commentRepository;
-    @Autowired
+    @Mock
     CommentMapper commentMapper;
 
-    @Autowired
+    @InjectMocks
     CommentServiceImpl commentService;
-
-    @BeforeEach
-    void resetMocks() {
-        reset(commentRepository, commentMapper, postRepository);
-    }
 
     @Test
     void getComments_whenPostExists_returnsMappedComments() {
@@ -132,7 +124,6 @@ class CommentServiceImplTest {
         Comment saved = new Comment(1L, 10L, "Updated comment text");
         CommentDto dto = commentDto(1L, 10L, "Updated comment text");
 
-        when(postRepository.existsById(10L)).thenReturn(true);
         when(commentRepository.findByPostIdAndId(10L, 1L)).thenReturn(Optional.of(comment));
         when(commentRepository.save(comment)).thenReturn(saved);
         when(commentMapper.toDto(saved)).thenReturn(dto);
@@ -148,7 +139,6 @@ class CommentServiceImplTest {
     void updateComment_whenCommentNotFound_throwsNotFound() {
         CommentUpdateDto updateDto = new CommentUpdateDto();
         updateDto.setText("Updated comment text");
-        when(postRepository.existsById(10L)).thenReturn(true);
         when(commentRepository.findByPostIdAndId(10L, 99L)).thenReturn(Optional.empty());
 
         assertThrows(NotFoundException.class, () -> commentService.updateComment(10L, 99L, updateDto));
@@ -161,7 +151,6 @@ class CommentServiceImplTest {
     void updateComment_whenCommentBelongsToAnotherPost_throwsNotFound() {
         CommentUpdateDto updateDto = new CommentUpdateDto();
         updateDto.setText("Updated comment text");
-        when(postRepository.existsById(10L)).thenReturn(true);
         when(commentRepository.findByPostIdAndId(10L, 3L)).thenReturn(Optional.empty());
 
         assertThrows(NotFoundException.class, () -> commentService.updateComment(10L, 3L, updateDto));

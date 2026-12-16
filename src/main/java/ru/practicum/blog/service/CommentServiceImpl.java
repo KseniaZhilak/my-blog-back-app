@@ -2,9 +2,9 @@ package ru.practicum.blog.service;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.practicum.blog.dto.post.CommentCreateDto;
-import ru.practicum.blog.dto.post.CommentDto;
-import ru.practicum.blog.dto.post.CommentUpdateDto;
+import ru.practicum.blog.dto.comment.CommentCreateDto;
+import ru.practicum.blog.dto.comment.CommentDto;
+import ru.practicum.blog.dto.comment.CommentUpdateDto;
 import ru.practicum.blog.exceptions.NotFoundException;
 import ru.practicum.blog.mapper.CommentMapper;
 import ru.practicum.blog.model.Comment;

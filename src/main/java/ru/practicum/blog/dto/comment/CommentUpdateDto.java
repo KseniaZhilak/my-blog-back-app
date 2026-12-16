@@ -1,4 +1,4 @@
-package ru.practicum.blog.dto.post;
+package ru.practicum.blog.dto.comment;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
